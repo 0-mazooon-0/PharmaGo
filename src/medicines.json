@@ -1,0 +1,52 @@
+{
+    "Panadol": {
+        "price": 10.0,
+        "description": "Pain reliever for headaches and fever.",
+        "stock": 142
+    },
+    "Voltaren": {
+        "price": 15.0,
+        "description": "Anti-inflammatory for joint pain.",
+        "stock": 87
+    },
+    "Catafast": {
+        "price": 12.0,
+        "description": "Fast relief for dental pain.",
+        "stock": 63
+    },
+    "Congestal": {
+        "price": 8.0,
+        "description": "Relieves nasal congestion.",
+        "stock": 201
+    },
+    "Omega3": {
+        "price": 20.0,
+        "description": "Supplement for heart health.",
+        "stock": 95
+    },
+    "Ibuprofen": {
+        "price": 22.0,
+        "description": "Reduces pain and swelling.",
+        "stock": 134
+    },
+    "Amoxicillin": {
+        "price": 18.0,
+        "description": "Antibiotic for bacterial infections.",
+        "stock": 76
+    },
+    "Zyrtec": {
+        "price": 25.0,
+        "description": "Antihistamine for allergies.",
+        "stock": 44
+    },
+    "Metformin": {
+        "price": 30.0,
+        "description": "Oral medication for type 2 diabetes.",
+        "stock": 112
+    },
+    "Lipitor": {
+        "price": 45.0,
+        "description": "Statin used to lower cholesterol.",
+        "stock": 68
+    }
+}
