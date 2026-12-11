@@ -1,0 +1,52 @@
+{
+  "Amoxicillin": {
+    "description": "Antibiotic for bacterial infections.",
+    "price": 18.0,
+    "stock": 73
+  },
+  "Catafast": {
+    "description": "Fast relief for dental pain.",
+    "price": 12.0,
+    "stock": 63
+  },
+  "Congestal": {
+    "description": "Relieves nasal congestion.",
+    "price": 8.0,
+    "stock": 201
+  },
+  "Ibuprofen": {
+    "description": "Reduces pain and swelling.",
+    "price": 22.0,
+    "stock": 134
+  },
+  "Lipitor": {
+    "description": "Statin used to lower cholesterol.",
+    "price": 45.0,
+    "stock": 68
+  },
+  "Metformin": {
+    "description": "Oral medication for type 2 diabetes.",
+    "price": 30.0,
+    "stock": 112
+  },
+  "Omega3": {
+    "description": "Supplement for heart health.",
+    "price": 20.0,
+    "stock": 95
+  },
+  "Panadol": {
+    "description": "Pain reliever for headaches and fever.",
+    "price": 10.0,
+    "stock": 142
+  },
+  "Voltaren": {
+    "description": "Anti-inflammatory for joint pain.",
+    "price": 15.0,
+    "stock": 87
+  },
+  "Zyrtec": {
+    "description": "Antihistamine for allergies.",
+    "price": 25.0,
+    "stock": 44
+  }
+}

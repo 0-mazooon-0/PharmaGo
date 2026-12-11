@@ -1,0 +1,13 @@
+[
+  {
+    "acc_number": 1001,
+    "location": {
+      "building": "street 49",
+      "city": "Cairo",
+      "streetname": "Egypt, Cairo"
+    },
+    "name": "Mazen Ashraf Mostafa",
+    "password": "1111",
+    "phone": "01023668818"
+  }
+]

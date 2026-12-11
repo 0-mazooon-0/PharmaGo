@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PharmaGo • Modern Pharmacy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap");
+
+      :root {
+        --primary: #1e8449;
+      }
+
+      body {
+        font-family: "Inter", system_ui, sans-serif;
+      }
+
+      .logo-font {
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      .modal {
+        animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      @keyframes modalPop {
+        0% {
+          transform: scale(0.95);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      .card-hover {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .card-hover:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 25px 50px -12px rgb(30 132 73 / 0.25);
+      }
+
+      .nav-link {
+        position: relative;
+        transition: all 0.3s;
+      }
+
+      .nav-link:after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 3px;
+        bottom: -2px;
+        left: 0;
+        background-color: #1e8449;
+        transition: width 0.3s;
+      }
+
+      .nav-link:hover:after {
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body class="bg-gradient-to-br from-emerald-50 to-teal-50 min-h-screen">
+    <!-- HEADER -->
+    <header class="bg-white shadow-sm border-b sticky top-0 z-50">
+      <div
+        class="max-w-7xl mx-auto px-8 py-5 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-x-3">
+          <div
+            class="w-10 h-10 bg-emerald-600 rounded-2xl flex items-center justify-center text-white text-3xl"
+          >
+            💊
+          </div>
+          <h1
+            class="logo-font text-4xl font-semibold tracking-tighter text-emerald-800"
+          >
+            PharmaGo
+          </h1>
+        </div>
+
+        <nav class="flex items-center gap-x-8 text-lg">
+          <button
+            onclick="showHome()"
+            class="nav-link font-medium text-emerald-800 hover:text-emerald-600"
+          >
+            Home
+          </button>
+          <button
+            onclick="showNewCustomer()"
+            class="nav-link font-medium text-emerald-800 hover:text-emerald-600"
+          >
+            New Customer
+          </button>
+          <button
+            onclick="showCustomerLogin()"
+            class="nav-link font-medium text-emerald-800 hover:text-emerald-600"
+          >
+            Customer Login
+          </button>
+          <button
+            onclick="showPharmacistLogin()"
+            class="nav-link font-medium text-emerald-800 hover:text-emerald-600"
+          >
+            Pharmacist Portal
+          </button>
+          <button
+            onclick="showHelp()"
+            class="nav-link font-medium text-emerald-800 hover:text-emerald-600"
+          >
+            Help
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div id="app" class="max-w-7xl mx-auto px-8 py-10">
+      <!-- HOME SECTION -->
+      <div id="home">
+        <div class="lg:col-span-8 align-middle">
+          <div
+            class="bg-gradient-to-r from-white-600 to-teal-600 text-black rounded-3xl p-16 text-center"
+          >
+            <h1 class="text-6xl font-bold logo-font tracking-tighter mb-6">
+              Welcome to PharmaGo
+            </h1>
+            <p class="text-2xl opacity-90 mb-10">
+              Your trusted neighborhood pharmacy • Fast • Reliable • Modern
+            </p>
+            <div class="flex gap-6 justify-center flex-wrap">
+              <button
+                onclick="showNewCustomer()"
+                class="bg-emerald-600 text-white hover:bg-emerald-700 font-semibold text-xl px-12 py-6 rounded-3xl shadow-xl flex items-center gap-x-3"
+              >
+                <i class="fa-solid fa-user-plus"></i>
+                New Customer – Create Account
+              </button>
+              <button
+                onclick="showCustomerLogin()"
+                class="bg-emerald-600 text-white hover:bg-emerald-700 font-semibold text-xl px-12 py-6 rounded-3xl shadow-xl flex items-center gap-x-3"
+              >
+                <i class="fa-solid fa-right-to-bracket"></i>
+                Existing Customer Login
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW CUSTOMER FORM -->
+      <div id="new-customer" class="hidden">
+        <div class="max-w-2xl mx-auto bg-white rounded-3xl shadow-xl p-10">
+          <h2 class="text-4xl font-semibold text-center mb-10 text-emerald-800">
+            Create New Account
+          </h2>
+          <div class="grid grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium mb-2">Full Name</label>
+              <input
+                id="new-name"
+                type="text"
+                class="w-full px-5 py-4 border border-gray-200 rounded-2xl focus:outline-none focus:border-emerald-500"
+                placeholder="Ahmed Mohamed"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">Phone Number</label>
+              <input
+                id="new-phone"
+                type="tel"
+                class="w-full px-5 py-4 border border-gray-200 rounded-2xl focus:outline-none focus:border-emerald-500"
+                placeholder="0100 861 3609"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2"
+                >4-Digit Password</label
+              >
+              <input
+                id="new-password"
+                maxlength="4"
+                type="password"
+                class="w-full px-5 py-4 border border-gray-200 rounded-2xl focus:outline-none focus:border-emerald-500"
+                placeholder="1234"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">City</label>
+              <input
+                id="new-city"
+                value="Cairo"
+                type="text"
+                class="w-full px-5 py-4 border border-gray-200 rounded-2xl focus:outline-none focus:border-emerald-500"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">Street Name</label>
+              <input
+                id="new-street"
+                type="text"
+                class="w-full px-5 py-4 border border-gray-200 rounded-2xl focus:outline-none focus:border-emerald-500"
+                placeholder="El Tahrir"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2"
+                >Building / Floor / Apt</label
+              >
+              <input
+                id="new-building"
+                type="text"
+                class="w-full px-5 py-4 border border-gray-200 rounded-2xl focus:outline-none focus:border-emerald-500"
+                placeholder="Building 12, Floor 3"
+              />
+            </div>
+          </div>
+          <div class="flex gap-4 mt-10">
+            <button
+              onclick="createNewAccount()"
+              class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-5 text-xl font-semibold rounded-3xl"
+            >
+              Create Account
+            </button>
+            <button
+              onclick="showHome()"
+              class="flex-1 border-2 border-gray-300 hover:bg-gray-100 py-5 text-xl font-semibold rounded-3xl"
+            >
+              ← Back
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CUSTOMER LOGIN MODAL -->
+      <div
+        id="customer-login-modal"
+        onclick="if (event.target === this) hideModals();"
+        class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[100]"
+      >
+        <div class="bg-white rounded-3xl p-10 max-w-md w-full mx-4 modal">
+          <h2 class="text-3xl font-semibold text-center mb-8">
+            Customer Login
+          </h2>
+          <input
+            id="cust-acc"
+            type="text"
+            placeholder="Account ID"
+            class="w-full px-6 py-5 border border-gray-200 rounded-2xl mb-4 text-lg"
+          />
+          <input
+            id="cust-pass"
+            type="password"
+            placeholder="4-digit password"
+            maxlength="4"
+            class="w-full px-6 py-5 border border-gray-200 rounded-2xl mb-8 text-lg"
+          />
+          <button
+            onclick="customerLogin()"
+            class="w-full bg-emerald-600 text-white hover:bg-emerald-700 py-5 text-xl font-semibold rounded-3xl mb-4"
+          >
+            Login
+          </button>
+          <button
+            onclick="hideModals()"
+            class="w-full py-5 text-gray-500 font-medium"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+
+      <!-- PHARMACIST LOGIN MODAL -->
+      <div
+        id="pharmacist-login-modal"
+        onclick="if (event.target === this) hideModals();"
+        class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[100]"
+      >
+        <div class="bg-white rounded-3xl p-10 max-w-md w-full mx-4 modal">
+          <h2 class="text-3xl font-semibold text-center mb-8">
+            👨‍⚕️ Pharmacist Login
+          </h2>
+          <input
+            id="pharm-user"
+            value="admin"
+            placeholder="Username"
+            class="w-full px-6 py-5 border border-gray-200 rounded-2xl mb-4 text-lg"
+          />
+          <input
+            id="pharm-pass"
+            value="1234"
+            type="password"
+            placeholder="Password"
+            class="w-full px-6 py-5 border border-gray-200 rounded-2xl mb-8 text-lg"
+          />
+          <button
+            onclick="pharmacistLogin()"
+            class="w-full bg-emerald-600 text-white hover:bg-emerald-700 py-5 text-xl font-semibold rounded-3xl mb-4"
+          >
+            Login
+          </button>
+          <button
+            onclick="hideModals()"
+            class="w-full py-5 text-gray-500 font-medium"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+
+      <!-- CUSTOMER PORTAL -->
+      <div id="customer-portal" class="hidden">
+        <div class="flex justify-between items-center mb-8">
+          <div>
+            <span id="cust-name-display" class="text-4xl font-semibold"></span>
+            <span class="ml-4 text-emerald-600 text-2xl"
+              >Account #<span id="cust-id-display"></span
+            ></span>
+          </div>
+          <button
+            onclick="logoutCustomer()"
+            class="px-8 py-4 bg-red-100 hover:bg-red-200 text-red-700 font-medium rounded-3xl"
+          >
+            Logout
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Medicines (Strategy Pattern) -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <h2 class="text-3xl font-semibold whitespace-nowrap">
+                🧪 Medicines
+              </h2>
+              <div
+                class="flex flex-wrap items-center gap-2 flex-1 min-w-0 justify-end"
+              >
+                <input
+                  id="med-search"
+                  onkeyup="filterMedicines()"
+                  type="text"
+                  placeholder="🔍 Search medicine..."
+                  class="px-4 py-3 border border-gray-200 rounded-3xl flex-1 min-w-[140px] max-w-[220px] focus:outline-none focus:border-emerald-500"
+                />
+                <select
+                  id="med-sort"
+                  onchange="onSortChange()"
+                  class="px-4 py-3 border border-gray-200 rounded-3xl bg-white focus:outline-none focus:border-emerald-500 cursor-pointer shrink-0 max-w-full"
+                >
+                  <option value="name">Name (A → Z)</option>
+                  <option value="price">Price (Low → High)</option>
+                  <option value="description">Description Keyword</option>
+                </select>
+                <button
+                  type="button"
+                  onclick="toggleSortOrder()"
+                  title="Reverse sort order"
+                  class="px-4 py-3 border border-gray-200 rounded-3xl bg-white text-emerald-700 hover:bg-gray-100 shrink-0"
+                >
+                  <i class="fa-solid fa-sort text-sm"></i>
+                </button>
+              </div>
+            </div>
+            <div
+              id="medicine-list"
+              class="grid grid-cols-2 md:grid-cols-3 gap-4 max-h-[520px] overflow-auto pr-2"
+            ></div>
+          </div>
+
+          <!-- Cart (Command + Decorator + Observer) -->
+          <div class="lg:col-span-5 bg-white rounded-3xl p-8 flex flex-col">
+            <div class="flex items-center justify-between mb-6">
+              <h2 class="text-3xl font-semibold">🛒 Your Cart</h2>
+              <button
+                onclick="undoLastAction()"
+                title="Undo last cart or checkout command"
+                class="px-5 py-2.5 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-medium rounded-3xl text-sm flex items-center gap-2"
+              >
+                <i class="fa-solid fa-rotate-left"></i> Undo
+              </button>
+            </div>
+
+            <!-- Observer CartView Warnings -->
+            <div id="cart-warnings" class="hidden mb-4 space-y-2"></div>
+
+            <div
+              id="cart-items"
+              class="flex-1 overflow-auto space-y-3 mb-6"
+            ></div>
+
+            <!-- Decorator Options & Breakdown -->
+            <div class="bg-emerald-50 rounded-3xl p-6 mb-8 space-y-3">
+              <div class="flex items-center justify-between text-sm">
+                <label class="flex items-center gap-2 text-emerald-900 font-medium cursor-pointer">
+                  <input
+                    id="promo-checkbox"
+                    type="checkbox"
+                    onchange="renderCart()"
+                    class="accent-emerald-600 w-4 h-4 rounded"
+                  />
+                  Apply 10% Loyalty Discount
+                </label>
+                <span class="text-emerald-700 text-xs">14% Tax + $20 Delivery</span>
+              </div>
+
+              <div
+                id="cart-breakdown"
+                class="text-xs text-emerald-800/80 border-t border-emerald-200/70 pt-2"
+              >
+                Subtotal: $0.00
+              </div>
+
+              <div
+                class="flex justify-between text-3xl font-semibold pt-1"
+                id="cart-total"
+              >
+                Total: <span class="text-emerald-700">$0.00</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1">
+              <button
+                onclick="payNow()"
+                class="py-5 text-xl font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-3xl"
+              >
+                💳 Pay Now
+              </button>
+            </div>
+
+            <div class="flex gap-4 mt-8">
+              <button
+                onclick="viewOrderHistory()"
+                class="flex-1 py-5 text-xl font-semibold bg-gray-800 hover:bg-gray-900 text-white rounded-3xl"
+              >
+                📜 Order History
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHARMACIST PORTAL -->
+      <div id="pharmacist-portal" class="hidden">
+        <div class="flex justify-between items-center mb-8">
+          <h2 class="text-4xl font-semibold">👨‍⚕️ Pharmacist Portal</h2>
+          <button
+            onclick="logoutPharmacist()"
+            class="px-8 py-4 bg-red-100 hover:bg-red-200 text-red-700 font-medium rounded-3xl"
+          >
+            Logout
+          </button>
+        </div>
+
+        <!-- Observer PharmacistInventoryView Low-Stock Alerts -->
+        <div id="pharma-alerts" class="hidden mb-6 space-y-2"></div>
+
+        <div class="bg-white rounded-3xl p-8">
+          <div class="flex border-b mb-8">
+            <button
+              onclick="switchPharmaTab(0)"
+              id="tab-inv"
+              class="tab-button active px-10 py-4 text-xl font-medium text-emerald-800 border-b-2 border-emerald-600"
+            >
+              📦 Inventory
+            </button>
+            <button
+              onclick="switchPharmaTab(1)"
+              id="tab-add"
+              class="tab-button px-10 py-4 text-xl font-medium text-gray-500"
+            >
+              ➕ Add / Edit Medicine
+            </button>
+          </div>
+
+          <!-- Inventory Tab -->
+          <div id="pharma-tab-0">
+            <input
+              id="pharma-search"
+              onkeyup="filterPharmaInventory()"
+              type="text"
+              placeholder="Search inventory..."
+              class="w-full px-6 py-4 border border-gray-200 rounded-3xl mb-6 focus:outline-none focus:border-emerald-500"
+            />
+            <div
+              id="pharma-inventory-list"
+              class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+            ></div>
+          </div>
+
+          <!-- Add/Edit Tab -->
+          <div id="pharma-tab-1" class="hidden">
+            <div class="grid grid-cols-2 gap-8">
+              <div>
+                <label class="block text-sm font-medium mb-2"
+                  >Medicine Name</label
+                >
+                <input
+                  id="add-name"
+                  type="text"
+                  class="w-full px-6 py-4 border border-gray-200 rounded-3xl"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2">Price ($)</label>
+                <input
+                  id="add-price"
+                  type="number"
+                  step="0.01"
+                  class="w-full px-6 py-4 border border-gray-200 rounded-3xl"
+                />
+              </div>
+              <div class="col-span-2">
+                <label class="block text-sm font-medium mb-2">Stock</label>
+                <input
+                  id="add-stock"
+                  type="number"
+                  value="100"
+                  class="w-full px-6 py-4 border border-gray-200 rounded-3xl"
+                />
+              </div>
+              <div class="col-span-2">
+                <label class="block text-sm font-medium mb-2"
+                  >Description</label
+                >
+                <textarea
+                  id="add-desc"
+                  rows="4"
+                  class="w-full px-6 py-4 border border-gray-200 rounded-3xl"
+                ></textarea>
+              </div>
+              <button
+                onclick="addMedicinePharma()"
+                class="col-span-2 py-6 text-2xl font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-3xl"
+              >
+                Add to Inventory
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HELP MODAL -->
+      <div
+        id="help-modal"
+        onclick="if (event.target === this) hideModals();"
+        class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[100]"
+      >
+        <div
+          class="bg-white rounded-3xl p-12 max-w-md w-full modal text-center"
+        >
+          <i class="fa-solid fa-headset text-7xl text-emerald-600 mb-6"></i>
+          <h2 class="text-3xl font-semibold mb-4">Need Help?</h2>
+          <p class="text-xl text-gray-600 mb-8">Contact our support team</p>
+          <div class="text-5xl font-mono font-bold text-emerald-700 mb-10">
+            0100 861 3609
+          </div>
+          <button
+            onclick="hideModals()"
+            class="px-12 py-5 bg-emerald-100 text-emerald-700 font-semibold rounded-3xl"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="text-center text-emerald-600/70 py-12 text-sm">
+        PharmaGo Web v3.0 • Pure HTML/Tailwind UI • Powered by C++17 Crow
+        Backend (Singleton • Observer • Strategy • Decorator • Command)
+      </div>
+    </div>
+
+    <script>
+      // Points to Crow C++ server (same-origin if served by Crow, or localhost:8080 if opened directly)
+      const API_BASE =
+        window.location.origin.startsWith("http://localhost:8080") ||
+        window.location.origin.startsWith("http://127.0.0.1:8080")
+          ? ""
+          : "http://localhost:8080";
+
+      let customerToken = null;
+      let pharmacistToken = null;
+      let currentCustomer = null;
+      let cachedMedicines = [];
+      let latestFinalTotal = 0;
+
+      let medDescKeyword = "";
+      let lastSortMode = "name";
+      let sortReversed = false;
+
+      async function apiRequest(path, options = {}) {
+        const headers = {
+          "Content-Type": "application/json",
+          ...(options.headers || {}),
+        };
+        const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || `Request failed (${res.status})`);
+        }
+        return data;
+      }
+
+      // ==================== NAVIGATION ====================
+      function showHome() {
+        hideAllSections();
+        document.getElementById("home").classList.remove("hidden");
+      }
+
+      function hideAllSections() {
+        document
+          .querySelectorAll("#app > div")
+          .forEach((div) => div.classList.add("hidden"));
+      }
+
+      function showNewCustomer() {
+        hideAllSections();
+        document.getElementById("new-customer").classList.remove("hidden");
+      }
+
+      function showCustomerLogin() {
+        hideModals();
+        document
+          .getElementById("customer-login-modal")
+          .classList.remove("hidden");
+      }
+
+      function showPharmacistLogin() {
+        hideModals();
+        document
+          .getElementById("pharmacist-login-modal")
+          .classList.remove("hidden");
+      }
+
+      function showHelp() {
+        document.getElementById("help-modal").classList.remove("hidden");
+      }
+
+      function hideModals() {
+        document
+          .querySelectorAll(".fixed")
+          .forEach((m) => m.classList.add("hidden"));
+      }
+
+      // ==================== AUTHENTICATION (SINGLETON: SessionManager) ====================
+      async function createNewAccount() {
+        const payload = {
+          name: document.getElementById("new-name").value.trim(),
+          phone: document.getElementById("new-phone").value.trim(),
+          password: document.getElementById("new-password").value.trim(),
+          city: document.getElementById("new-city").value.trim(),
+          street: document.getElementById("new-street").value.trim(),
+          building: document.getElementById("new-building").value.trim(),
+        };
+
+        try {
+          const data = await apiRequest("/api/customers/register", {
+            method: "POST",
+            body: JSON.stringify(payload),
+          });
+          alert(
+            `Account created successfully!\nYour Account ID: ${data.acc_number}`,
+          );
+          showHome();
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      async function customerLogin() {
+        const acc_number = parseInt(
+          document.getElementById("cust-acc").value,
+          10,
+        );
+        const password = document.getElementById("cust-pass").value;
+
+        try {
+          const data = await apiRequest("/api/customers/login", {
+            method: "POST",
+            body: JSON.stringify({ acc_number, password }),
+          });
+          customerToken = data.token;
+          currentCustomer = { acc_number: data.acc_number, name: data.name };
+
+          hideModals();
+          document.getElementById("cust-name-display").textContent =
+            `👋 Welcome, ${data.name}!`;
+          document.getElementById("cust-id-display").textContent =
+            data.acc_number;
+
+          hideAllSections();
+          document.getElementById("customer-portal").classList.remove("hidden");
+          await renderMedicineList();
+          await renderCart();
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      function logoutCustomer() {
+        customerToken = null;
+        currentCustomer = null;
+        hideAllSections();
+        showHome();
+      }
+
+      // ==================== CATALOG & SORTING (STRATEGY PATTERN) ====================
+      function getSortMode() {
+        const sel = document.getElementById("med-sort");
+        return sel ? sel.value : "name";
+      }
+
+      function updateSortLabels() {
+        const sel = document.getElementById("med-sort");
+        if (!sel) return;
+        const labels = {
+          name: sortReversed ? "Name (Z → A)" : "Name (A → Z)",
+          price: sortReversed ? "Price (High → Low)" : "Price (Low → High)",
+          description: sortReversed
+            ? "Description Keyword (Z → A)"
+            : "Description Keyword (A → Z)",
+        };
+        Array.from(sel.options).forEach((opt) => {
+          if (labels[opt.value]) opt.textContent = labels[opt.value];
+        });
+      }
+
+      function toggleSortOrder() {
+        sortReversed = !sortReversed;
+        updateSortLabels();
+        filterMedicines();
+      }
+
+      function onSortChange() {
+        const sel = document.getElementById("med-sort");
+        const mode = sel.value;
+
+        if (mode === "description") {
+          const kw = prompt(
+            "Enter a keyword to search in medicine descriptions:",
+            medDescKeyword,
+          );
+          if (kw === null) {
+            sel.value = lastSortMode;
+            updateSortLabels();
+            filterMedicines();
+            return;
+          }
+          medDescKeyword = kw.trim();
+        }
+
+        lastSortMode = mode;
+        updateSortLabels();
+        filterMedicines();
+      }
+
+      async function renderMedicineList(filter = "") {
+        const container = document.getElementById("medicine-list");
+        const mode = getSortMode();
+
+        const params = new URLSearchParams({
+          search: filter,
+          sort: mode,
+          reversed: String(sortReversed),
+          keyword: mode === "description" ? medDescKeyword : "",
+        });
+
+        try {
+          const data = await apiRequest(`/api/medicines?${params.toString()}`);
+          cachedMedicines = data.medicines || [];
+          container.innerHTML = "";
+
+          cachedMedicines.forEach((m) => {
+            const outOfStock = m.stock <= 0;
+            const card = document.createElement("div");
+            card.className =
+              "bg-emerald-50 hover:bg-emerald-100 p-5 rounded-3xl card-hover flex flex-col justify-between";
+            card.innerHTML = `
+              <div title="${m.description}">
+                <div class="flex justify-between items-start gap-2">
+                  <h4 class="font-semibold">${m.name}</h4>
+                  <span class="text-xs px-2.5 py-1 rounded-full ${
+                    outOfStock
+                      ? "bg-red-100 text-red-700"
+                      : "bg-white text-emerald-700"
+                  }">
+                    ${outOfStock ? "Out" : `${m.stock} left`}
+                  </span>
+                </div>
+                <div class="text-xl font-bold text-emerald-700 mt-4">$${m.price.toFixed(2)}</div>
+              </div>
+              <div>
+                <button
+                  onclick="quickAddToCart('${m.name.replace(/'/g, "\\'")}'); event.stopImmediatePropagation();"
+                  ${outOfStock ? "disabled" : ""}
+                  class="mt-6 w-full py-3 bg-white hover:bg-emerald-600 hover:text-white disabled:opacity-50 text-emerald-700 rounded-3xl font-medium text-sm transition"
+                >
+                  Add to Cart
+                </button>
+                <button
+                  onclick="view_description('${m.name.replace(/'/g, "\\'")}'); event.stopImmediatePropagation();"
+                  class="mt-3 w-full py-3 bg-white hover:bg-emerald-50 text-emerald-700 rounded-3xl font-medium text-sm transition"
+                >
+                  View Description
+                </button>
+              </div>
+            `;
+            container.appendChild(card);
+          });
+
+          if (cachedMedicines.length === 0) {
+            const empty = document.createElement("div");
+            empty.className =
+              "col-span-2 md:col-span-3 text-center py-12 text-gray-400";
+            empty.textContent =
+              mode === "description" && medDescKeyword
+                ? `No medicines found with keyword "${medDescKeyword}".`
+                : "No medicines found.";
+            container.appendChild(empty);
+          }
+        } catch (err) {
+          container.innerHTML = `<div class="col-span-3 text-center py-12 text-red-500">${err.message}</div>`;
+        }
+      }
+
+      function filterMedicines() {
+        const filter = document.getElementById("med-search").value;
+        renderMedicineList(filter);
+      }
+
+      function view_description(name) {
+        const m = cachedMedicines.find((item) => item.name === name);
+        if (m) {
+          alert(`${m.name}\nDescription:\n${m.description}`);
+        }
+      }
+
+      // ==================== CART, COMMANDS & DECORATOR PRICING ====================
+      function getDecoratorParams() {
+        const hasDiscount = document.getElementById("promo-checkbox")?.checked;
+        return {
+          discount: hasDiscount ? 10.0 : 0.0,
+          tax: 0.14,
+          delivery: 20.0,
+        };
+      }
+
+      async function quickAddToCart(name) {
+        try {
+          await apiRequest("/api/cart/add", {
+            method: "POST",
+            headers: { Authorization: customerToken },
+            body: JSON.stringify({ name, qty: 1 }),
+          });
+          await renderCart();
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      async function removeCartItem(name) {
+        try {
+          await apiRequest("/api/cart/remove", {
+            method: "POST",
+            headers: { Authorization: customerToken },
+            body: JSON.stringify({ name, qty: 1 }),
+          });
+          await renderCart();
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      async function undoLastAction() {
+        try {
+          await apiRequest("/api/cart/undo", {
+            method: "POST",
+            headers: { Authorization: customerToken },
+          });
+          await renderCart();
+          await renderMedicineList(document.getElementById("med-search").value);
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      async function renderCart() {
+        const container = document.getElementById("cart-items");
+        const warningsBox = document.getElementById("cart-warnings");
+        const { discount, tax, delivery } = getDecoratorParams();
+
+        try {
+          const query = new URLSearchParams({ discount, tax, delivery });
+          const data = await apiRequest(`/api/cart?${query.toString()}`, {
+            headers: { Authorization: customerToken },
+          });
+
+          // Observer CartView warnings
+          if (data.warnings && data.warnings.length > 0) {
+            warningsBox.classList.remove("hidden");
+            warningsBox.innerHTML = data.warnings
+              .map(
+                (w) =>
+                  `<div class="bg-amber-50 border border-amber-200 text-amber-800 text-xs px-4 py-2.5 rounded-2xl">${w}</div>`,
+              )
+              .join("");
+          } else {
+            warningsBox.classList.add("hidden");
+            warningsBox.innerHTML = "";
+          }
+
+          container.innerHTML = "";
+          (data.items || []).forEach((item) => {
+            const div = document.createElement("div");
+            div.className =
+              "flex justify-between items-center bg-white border border-emerald-100 p-4 rounded-2xl";
+            div.innerHTML = `
+              <div>
+                <span class="font-medium">${item.qty} × ${item.name}</span>
+                <span class="text-emerald-600 ml-4">$${item.subtotal.toFixed(2)}</span>
+              </div>
+              <button onclick="removeCartItem('${item.name.replace(/'/g, "\\'")}');" class="text-red-500 hover:text-red-700 text-xl">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            `;
+            container.appendChild(div);
+          });
+
+          latestFinalTotal = data.final_total || 0;
+          document.getElementById("cart-breakdown").textContent =
+            data.breakdown || "Subtotal: $0.00";
+          document.getElementById("cart-total").innerHTML =
+            `Total: <span class="text-emerald-700">$${latestFinalTotal.toFixed(2)}</span>`;
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      async function payNow() {
+        const { discount, tax, delivery } = getDecoratorParams();
+        if (latestFinalTotal <= 0) return alert("Cart is empty");
+
+        if (confirm(`Pay $${latestFinalTotal.toFixed(2)} now?`)) {
+          try {
+            const res = await apiRequest("/api/checkout", {
+              method: "POST",
+              headers: { Authorization: customerToken },
+              body: JSON.stringify({ discount, tax, delivery }),
+            });
+            alert(
+              `✅ Payment successful! Order #${res.order_id}\nThank you, ${currentCustomer.name}!`,
+            );
+            await renderCart();
+            await renderMedicineList(
+              document.getElementById("med-search").value,
+            );
+          } catch (err) {
+            alert(err.message);
+          }
+        }
+      }
+
+      async function viewOrderHistory() {
+        if (!customerToken) return;
+        try {
+          const data = await apiRequest("/api/orders", {
+            headers: { Authorization: customerToken },
+          });
+          const orders = data.orders || [];
+
+          let html = `<h3 class="text-2xl font-semibold mb-6">📜 Your Orders</h3>`;
+          orders.forEach((o) => {
+            const summary = (o.items || [])
+              .map((i) => `${i.qty}×${i.name}`)
+              .join(" • ");
+            html += `
+              <div class="bg-emerald-50/70 border border-emerald-100 p-5 rounded-3xl mb-4">
+                <div class="flex justify-between">
+                  <span class="font-medium">${o.date} <span class="text-xs text-emerald-700">(${o.order_id})</span></span>
+                  <span class="font-bold text-emerald-800">$${o.total.toFixed(2)}</span>
+                </div>
+                <p class="text-sm text-gray-600 mt-1">${summary}</p>
+              </div>`;
+          });
+          if (!orders.length) {
+            html += `<p class="text-center py-12 text-gray-400">No orders yet.</p>`;
+          }
+
+          const modal = document.createElement("div");
+          modal.className =
+            "fixed inset-0 bg-black/70 flex items-center justify-center z-[200]";
+          modal.innerHTML = `<div class="bg-white rounded-3xl p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-auto modal">${html}<button onclick="this.parentElement.parentElement.remove()" class="mt-8 w-full py-4 text-xl font-medium border rounded-3xl hover:bg-gray-50">Close</button></div>`;
+          document.body.appendChild(modal);
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      // ==================== PHARMACIST PORTAL ====================
+      async function pharmacistLogin() {
+        const username = document.getElementById("pharm-user").value.trim();
+        const password = document.getElementById("pharm-pass").value.trim();
+
+        try {
+          const data = await apiRequest("/api/pharmacist/login", {
+            method: "POST",
+            body: JSON.stringify({ username, password }),
+          });
+          pharmacistToken = data.token;
+          hideModals();
+          hideAllSections();
+          document
+            .getElementById("pharmacist-portal")
+            .classList.remove("hidden");
+          await renderPharmaInventory();
+          await renderPharmaAlerts();
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      function logoutPharmacist() {
+        pharmacistToken = null;
+        hideAllSections();
+        showHome();
+      }
+
+      async function renderPharmaAlerts() {
+        const container = document.getElementById("pharma-alerts");
+        try {
+          const data = await apiRequest("/api/pharmacist/alerts", {
+            headers: { Authorization: pharmacistToken },
+          });
+          const alerts = data.alerts || [];
+          if (alerts.length > 0) {
+            container.classList.remove("hidden");
+            container.innerHTML = alerts
+              .map(
+                (msg) =>
+                  `<div class="bg-amber-50 border border-amber-200 text-amber-800 px-6 py-4 rounded-3xl font-medium flex items-center gap-3"><i class="fa-solid fa-triangle-exclamation text-amber-600"></i> ${msg}</div>`,
+              )
+              .join("");
+          } else {
+            container.classList.add("hidden");
+          }
+        } catch (_) {}
+      }
+
+      async function renderPharmaInventory(searchTerm = "") {
+        const container = document.getElementById("pharma-inventory-list");
+        try {
+          const params = new URLSearchParams({ search: searchTerm });
+          const data = await apiRequest(`/api/medicines?${params.toString()}`);
+          const meds = data.medicines || [];
+
+          container.innerHTML = "";
+          meds.forEach((m) => {
+            const card = document.createElement("div");
+            card.className = "border border-emerald-100 rounded-3xl p-6 card-hover";
+            card.innerHTML = `
+              <div class="flex justify-between">
+                <div class="font-semibold text-xl">${m.name}</div>
+                <div class="font-bold text-emerald-700">$${m.price.toFixed(2)}</div>
+              </div>
+              <div class="text-xs mt-2 text-emerald-700">Stock: ${m.stock}</div>
+              <div class="mt-6 flex gap-3">
+                <button onclick="deleteMedicine('${m.name.replace(/'/g, "\\'")}')" class="flex-1 py-3 text-red-600 border border-red-300 hover:bg-red-50 rounded-3xl text-sm">Remove</button>
+                <button onclick="editMedicine('${m.name.replace(/'/g, "\\'")}', ${m.price}, ${m.stock})" class="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-3xl text-sm">Edit</button>
+              </div>
+            `;
+            container.appendChild(card);
+          });
+
+          if (meds.length === 0) {
+            container.innerHTML = `<div class="col-span-3 text-center py-12 text-gray-400">No medicines found.</div>`;
+          }
+        } catch (err) {
+          container.innerHTML = `<div class="col-span-3 text-center py-12 text-red-500">${err.message}</div>`;
+        }
+      }
+
+      function filterPharmaInventory() {
+        const term = document.getElementById("pharma-search").value.trim();
+        renderPharmaInventory(term);
+      }
+
+      async function deleteMedicine(name) {
+        if (!confirm(`Remove ${name}?`)) return;
+        try {
+          await apiRequest(
+            `/api/pharmacist/medicines/${encodeURIComponent(name)}`,
+            {
+              method: "DELETE",
+              headers: { Authorization: pharmacistToken },
+            },
+          );
+          await renderPharmaInventory();
+          await renderPharmaAlerts();
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      async function editMedicine(name, currentPrice, currentStock) {
+        const newPrice = prompt("New price ($)", currentPrice);
+        const newStock = prompt("New stock", currentStock);
+        if (newPrice === null || newStock === null) return;
+
+        try {
+          await apiRequest(
+            `/api/pharmacist/medicines/${encodeURIComponent(name)}`,
+            {
+              method: "PUT",
+              headers: { Authorization: pharmacistToken },
+              body: JSON.stringify({
+                price: parseFloat(newPrice),
+                stock: parseInt(newStock, 10),
+              }),
+            },
+          );
+          await renderPharmaInventory();
+          await renderPharmaAlerts();
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      async function addMedicinePharma() {
+        const name = document.getElementById("add-name").value.trim();
+        const price = parseFloat(document.getElementById("add-price").value);
+        const stock = parseInt(document.getElementById("add-stock").value, 10);
+        const description =
+          document.getElementById("add-desc").value.trim() || "No description";
+
+        if (!name || isNaN(price)) {
+          return alert("Please enter a valid medicine name and price.");
+        }
+
+        try {
+          await apiRequest("/api/pharmacist/medicines", {
+            method: "POST",
+            headers: { Authorization: pharmacistToken },
+            body: JSON.stringify({ name, price, stock, description }),
+          });
+          alert(`${name} added successfully!`);
+          document.getElementById("add-name").value = "";
+          document.getElementById("add-price").value = "";
+          document.getElementById("add-stock").value = "100";
+          document.getElementById("add-desc").value = "";
+          await renderPharmaInventory();
+          await renderPharmaAlerts();
+          switchPharmaTab(0);
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      function switchPharmaTab(tab) {
+        document
+          .getElementById("pharma-tab-0")
+          .classList.toggle("hidden", tab !== 0);
+        document
+          .getElementById("pharma-tab-1")
+          .classList.toggle("hidden", tab !== 1);
+
+        const tab0 = document.getElementById("tab-inv");
+        const tab1 = document.getElementById("tab-add");
+        tab0.classList.toggle("border-b-2", tab === 0);
+        tab0.classList.toggle("border-emerald-600", tab === 0);
+        tab0.classList.toggle("text-emerald-800", tab === 0);
+        tab0.classList.toggle("text-gray-500", tab !== 0);
+
+        tab1.classList.toggle("border-b-2", tab === 1);
+        tab1.classList.toggle("border-emerald-600", tab === 1);
+        tab1.classList.toggle("text-emerald-800", tab === 1);
+        tab1.classList.toggle("text-gray-500", tab !== 1);
+      }
+
+      window.onload = function () {
+        showHome();
+      };
+    </script>
+  </body>
+</html>

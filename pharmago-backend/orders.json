@@ -1,0 +1,17 @@
+[
+  {
+    "acc_number": 1001,
+    "date": "2026-12-11 21:41:58",
+    "items": [
+      {
+        "name": "Amoxicillin",
+        "price": 18.0,
+        "qty": 3,
+        "subtotal": 54.0
+      }
+    ],
+    "order_id": "ORD-1797018118-1001",
+    "subtotal": 54.0,
+    "total": 75.40400000000001
+  }
+]
